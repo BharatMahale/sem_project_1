@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}AI ATS Resume Builder{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'resumes/styles.css' %}">
+  <script defer src="{% static 'resumes/assistant.js' %}"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">
+        <div class="logo-icon">AR</div>
+        <div class="logo-text">ATS Resume Builder</div>
+      </div>
+      <a class="btn secondary" href="#">Save Progress</a>
+    </div>
+    <main class="two-col">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,123 @@
+{% extends 'resumes/base.html' %}
+{% block title %}Preview Resume{% endblock %}
+{% block content %}
+<aside class="ai-panel">
+  <h2>AI Assistant</h2>
+  <p class="muted">Quick actions</p>
+  <button class="btn primary" id="btn-get-suggestions">Get Suggestions</button>
+  <div id="ai-suggestions" class="ai-box">
+    <div class="ai-group">
+      <h3>What to include</h3>
+      <ul id="ai-suggest-list"></ul>
+    </div>
+    <div class="ai-group">
+      <h3>ATS Keywords</h3>
+      <div id="ai-keywords" class="chip-list"></div>
+    </div>
+  </div>
+  <div class="ai-group">
+    <h3>Polish Selected Text</h3>
+    <textarea id="ai-rewrite-input" rows="3" placeholder="Paste any bullet/objective here…"></textarea>
+    <button class="btn" type="button" id="btn-rewrite">Rewrite</button>
+    <textarea id="ai-rewrite-output" rows="3" placeholder="Polished result will appear here…" readonly></textarea>
+  </div>
+</aside>
+<div class="content">
+  <a class="btn print" href="#" onclick="window.print()">🖨️ Print / Save as PDF</a>
+  <article class="resume">
+    <header class="resume-header">
+      <h1 class="name">{{ r.name }}</h1>
+      {% if r.title %}<div class="role">{{ r.title }}</div>{% endif %}
+      <div class="contact">
+        {% if r.location %}
+        <span>📍 {{ r.location }}</span>
+        {% endif %}
+
+        {# Show separator only if there is a location AND (phone OR email) #}
+        {% if r.phone or r.email %}
+        {% if r.location %}<span>|</span>{% endif %}
+        {% endif %}
+
+        {% if r.phone %}
+        <span>📞 {{ r.phone }}</span>
+        {% endif %}
+
+        {% if r.phone and r.email %}<span>|</span>{% endif %}
+
+        {% if r.email %}
+        <span>✉️ {{ r.email }}</span>
+        {% endif %}
+      </div>
+    </header>
+
+    {% if r.objective %}
+    <section>
+      <h2>Objective</h2>
+      <p id="objective-text">{{ r.objective }}</p>
+      <button class="btn xs" id="btn-polish-objective" data-target="objective-text">Polish with AI</button>
+    </section>
+    {% endif %}
+    {% if r.experiences.all %}
+    <section>
+      <h2>Experience</h2>
+      {% for e in r.experiences.all %}
+      <div class="item">
+        <div class="row">
+          <strong>{{ e.company }} | {{ e.role }}</strong>
+          <span class="dates">{{ e.start_year }}{% if e.end_year %} – {{ e.end_year }}{% endif %}</span>
+        </div>
+        <ul>
+          {% if e.bullet1 %}<li class="rewritable">{{ e.bullet1 }}</li>{% endif %}
+          {% if e.bullet2 %}<li class="rewritable">{{ e.bullet2 }}</li>{% endif %}
+          {% if e.bullet3 %}<li class="rewritable">{{ e.bullet3 }}</li>{% endif %}
+          {% if e.bullet4 %}<li class="rewritable">{{ e.bullet4 }}</li>{% endif %}
+        </ul>
+      </div>
+      {% endfor %}
+      <button class="btn xs" id="btn-polish-bullets">Polish All Bullets with AI</button>
+    </section>
+    {% endif %}
+    {% if r.education_items.all %}
+    <section>
+      <h2>Education</h2>
+      {% for ed in r.education_items.all %}
+      <div class="item">
+        <div class="row">
+          <strong>{{ ed.institution }}{% if ed.degree %}, {{ ed.degree }}{% endif %}</strong>
+          <span class="dates">{{ ed.year }}</span>
+        </div>
+        {% if r.education_items.all %}
+        <section>
+          <h2>Education</h2>
+          {% for ed in r.education_items.all %}
+          <div class="item">
+            <div class="row">
+              <strong>
+                {{ ed.institution }}
+                {% if ed.degree %}, {{ ed.degree }}{% endif %}
+              </strong>
+              <span class="dates">{{ ed.year }}</span>
+            </div>
+            <div class="muted">
+              {% if ed.major %}Major: {{ ed.major }}{% endif %}
+              {% if ed.minor %} | Minor: {{ ed.minor }}{% endif %}
+            </div>
+          </div>
+          {% endfor %}
+        </section>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </section>
+    {% endif %}
+    {% if r.skills.all %}
+    <section>
+      <h2>Skills & Abilities</h2>
+      <ul class="skills">
+        {% for s in r.skills.all %}<li>{{ s.name }}</li>{% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+  </article>
+</div>
+{% endblock %}
